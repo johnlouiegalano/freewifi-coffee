@@ -1,184 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Campus Connect Wi-Fi & Café Perks</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-body { font-family: 'Plus Jakarta Sans', sans-serif; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect Wi-Fi & Café Perks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
 
-<!-- Top Educational Prop Banner -->
-<div class="bg-amber-400 text-slate-950 text-[11px] font-bold text-center py-1.5 px-3 tracking-wide uppercase shadow-sm">
-⚠️ Educational Short Film Prop Only — Do Not Enter Real Passwords ⚠️
-</div>
+    <!-- Top Educational Prop Banner -->
+    <div class="bg-amber-400 text-slate-950 text-[11px] font-bold text-center py-1.5 px-3 tracking-wide uppercase shadow-sm">
+        ⚠️ Educational Short Film Prop Only — Do Not Enter Real Passwords ⚠️
+    </div>
 
-<!-- Main Container -->
-<main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        
+        <!-- STATE 1: Professional Captive Portal / Voucher Login UI -->
+        <div id="login-card" class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/80 border border-slate-200/70 overflow-hidden transition-all">
+            
+            <!-- Branded Top Header -->
+            <div class="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 px-6 pt-7 pb-8 text-white relative">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1 rounded-full border border-white/20">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        CampusConnect Hotspot
+                    </span>
+                    <span class="text-xs text-blue-100 font-medium">Partner Promo</span>
+                </div>
 
-<!-- STATE 1: Professional Captive Portal / Voucher Login UI -->
-<div id="login-card" class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/80 border border-slate-200/70 overflow-hidden transition-all">
+                <h1 class="text-2xl font-extrabold tracking-tight leading-snug">
+                    Free High-Speed Wi-Fi &amp; Café Voucher
+                </h1>
+                <p class="text-blue-100 text-xs mt-1.5 leading-relaxed">
+                    Sign in with your institutional student credentials to unlock unlimited Wi-Fi and claim your drink perk.
+                </p>
 
-<!-- Branded Top Header -->
-<div class="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 px-6 pt-7 pb-8 text-white relative">
-<div class="flex items-center justify-between mb-4">
-<span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1 rounded-full border border-white/20">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-CampusConnect Hotspot
-</span>
-<span class="text-xs text-blue-100 font-medium">Partner Promo</span>
-</div>
+                <!-- Mini Digital Ticket Preview -->
+                <div class="mt-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-sm shadow-sm">
+                            ₱100
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-white">Student Café Credit</p>
+                            <p class="text-[11px] text-blue-100">Valid for Iced Coffee &amp; Pastries</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 px-2.5 py-1 rounded-lg">
+                        Active
+                    </span>
+                </div>
+            </div>
 
-<h1 class="text-2xl font-extrabold tracking-tight leading-snug">
-Free High-Speed Wi-Fi & Café Voucher
-</h1>
-<p class="text-blue-100 text-xs mt-1.5 leading-relaxed">
-Sign in with your institutional student credentials to unlock unlimited Wi-Fi and claim your drink perk.
-</p>
+            <!-- Form Body (Ginawang div + type="button" para imposibleng mag-refresh ang page) -->
+            <div class="p-6 sm:p-7">
+                <div id="demo-form" class="space-y-4">
+                    <div>
+                        <label for="student-email" class="block text-xs font-bold text-slate-700 mb-1.5">
+                            Institutional Email or Student ID
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/>
+                                </svg>
+                            </span>
+                            <input id="student-email" type="text" placeholder="name@student.edu.ph"
+                                class="w-full pl-10 pr-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
+                        </div>
+                    </div>
 
-<!-- Mini Digital Ticket Preview -->
-<div class="mt-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex items-center justify-between">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-sm shadow-sm">
-₱100
-</div>
-<div>
-<p class="text-xs font-bold text-white">Student Café Credit</p>
-<p class="text-[11px] text-blue-100">Valid for Iced Coffee & Pastries</p>
-</div>
-</div>
-<span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 px-2.5 py-1 rounded-lg">
-Active
-</span>
-</div>
-</div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="student-pass" class="block text-xs font-bold text-slate-700">
+                                Portal Password
+                            </label>
+                            <span class="text-[11px] font-semibold text-blue-600">SSO Verification</span>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                </svg>
+                            </span>
+                            <input id="student-pass" type="password" placeholder="Enter your password"
+                                class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
+                            <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility"
+                                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
 
-<!-- Form Body -->
-<div class="p-6 sm:p-7">
-<form id="demo-form" class="space-y-4" autocomplete="off">
-<div>
-<label for="student-email" class="block text-xs font-bold text-slate-700 mb-1.5">
-Institutional Email or Student ID
-</label>
-<div class="relative">
-<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/>
-</svg>
-</span>
-<input id="student-email" type="text" required placeholder="email@dorsu.edu.ph"
-class="w-full pl-10 pr-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
-</div>
-</div>
+                    <p id="error-msg" class="hidden text-xs text-red-600 font-medium">
+                        Please enter a sample email and password first.
+                    </p>
 
-<div>
-<div class="flex items-center justify-between mb-1.5">
-<label for="student-pass" class="block text-xs font-bold text-slate-700">
-Portal Password
-</label>
-<span class="text-[11px] font-semibold text-blue-600">SSO Verification</span>
-</div>
-<div class="relative">
-<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-</svg>
-</span>
-<input id="student-pass" type="password" required placeholder="Enter your password"
-class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
-<button type="button" onclick="togglePassword()" aria-label="Toggle password visibility"
-class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
-<svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-</svg>
-</button>
-</div>
-</div>
+                    <button id="submit-btn" type="button" onclick="handleClaim()"
+                        class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold py-3 rounded-xl text-sm shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2 mt-2">
+                        <span>Connect &amp; Claim Voucher</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
 
-<button id="submit-btn" type="submit"
-class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold py-3 rounded-xl text-sm shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2 mt-2">
-<span>Connect & Claim Voucher</span>
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-</svg>
-</button>
-</form>
+                <!-- Trust Badges Footer inside Card -->
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                    <span class="inline-flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        256-bit Encrypted
+                    </span>
+                    <span>38 of 50 vouchers left</span>
+                </div>
+            </div>
+        </div>
 
-<!-- Trust Badges Footer inside Card -->
-<div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-<span class="inline-flex items-center gap-1">
-<svg class="w-3.5 h-3.5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
-<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-</svg>
-256-bit Encrypted
-</span>
-<span>38 of 50 vouchers left</span>
-</div>
-</div>
-</div>
+        <!-- STATE 2: Clean 404 Expired Screen -->
+        <div id="result-card" class="hidden w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/80 border border-slate-200/70 p-8 text-center">
+            <div class="mx-auto w-16 h-16 rounded-2xl bg-red-50 border border-red-100 text-red-600 flex items-center justify-center mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+            </div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-red-600 bg-red-50 px-3 py-1 rounded-full mb-2">
+                Error 404
+            </span>
+            <h2 class="text-xl font-extrabold text-slate-900">Promo Link Expired</h2>
+            <p class="text-xs text-slate-500 mt-2 leading-relaxed max-w-xs mx-auto">
+                This voucher campaign is no longer active or has reached its maximum redemption limit.
+            </p>
+            <button type="button" onclick="resetDemo()" class="mt-6 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                Reset Prop Screen
+            </button>
+        </div>
 
-<!-- STATE 2: Clean 404 Expired Screen -->
-<div id="result-card" class="hidden w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/80 border border-slate-200/70 p-8 text-center">
-<div class="mx-auto w-16 h-16 rounded-2xl bg-red-50 border border-red-100 text-red-600 flex items-center justify-center mb-4">
-<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-</svg>
-</div>
-<span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-red-600 bg-red-50 px-3 py-1 rounded-full mb-2">
-Error 404
-</span>
-<h2 class="text-xl font-extrabold text-slate-900">Promo Link Expired</h2>
-<p class="text-xs text-slate-500 mt-2 leading-relaxed max-w-xs mx-auto">
-This voucher campaign is no longer active or has reached its maximum redemption limit.
-</p>
-<button onclick="resetDemo()" class="mt-6 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-Reset Prop Screen
-</button>
-</div>
+    </main>
 
-</main>
+    <!-- Bottom Attribution -->
+    <footer class="text-center text-[11px] text-slate-400 py-3 px-4">
+        Social &amp; Professional Issues — Cybersecurity Awareness Short Film Prop
+    </footer>
 
-<!-- Bottom Attribution -->
-<footer class="text-center text-[11px] text-slate-400 py-3 px-4">
-Social & Professional Issues — Cybersecurity Awareness Short Film Prop
-</footer>
+    <script>
+        function togglePassword() {
+            const passInput = document.getElementById('student-pass');
+            passInput.type = passInput.type === 'password' ? 'text' : 'password';
+        }
 
-<script>
-const form = document.getElementById('demo-form');
-const loginCard = document.getElementById('login-card');
-const resultCard = document.getElementById('result-card');
-const submitBtn = document.getElementById('submit-btn');
-const passInput = document.getElementById('student-pass');
+        function handleClaim() {
+            const emailInput = document.getElementById('student-email');
+            const passInput = document.getElementById('student-pass');
+            const errorMsg = document.getElementById('error-msg');
+            const submitBtn = document.getElementById('submit-btn');
+            const loginCard = document.getElementById('login-card');
+            const resultCard = document.getElementById('result-card');
 
-function togglePassword() {
-passInput.type = passInput.type === 'password' ? 'text' : 'password';
-}
+            if (!emailInput.value.trim() || !passInput.value.trim()) {
+                errorMsg.classList.remove('hidden');
+                return;
+            }
 
-form.addEventListener('submit', function(e) {
-e.preventDefault(); // Never transmits data
-submitBtn.disabled = true;
-submitBtn.innerHTML = &lt;svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"&gt; &lt;circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"&gt;&lt;/circle&gt; &lt;path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"&gt;&lt;/path&gt; &lt;/svg&gt; &lt;span&gt;Verifying Student Account...&lt;/span&gt;;
+            errorMsg.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+                <span>Verifying Student Account...</span>
+            `;
 
-// Brief realistic delay for video recording before showing 404 screen
-setTimeout(() => {
-form.reset(); // Immediately clears dummy inputs
-loginCard.classList.add('hidden');
-resultCard.classList.remove('hidden');
-submitBtn.disabled = false;
-submitBtn.innerHTML = &lt;span&gt;Connect &amp; Claim Voucher&lt;/span&gt; &lt;svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt; &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/&gt; &lt;/svg&gt;;
-}, 900);
-});
+            setTimeout(() => {
+                emailInput.value = '';
+                passInput.value = '';
+                loginCard.classList.add('hidden');
+                resultCard.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `
+                    <span>Connect &amp; Claim Voucher</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                `;
+            }, 900);
+        }
 
-function resetDemo() {
-resultCard.classList.add('hidden');
-loginCard.classList.remove('hidden');
-}
-</script>
+        function resetDemo() {
+            document.getElementById('result-card').classList.add('hidden');
+            document.getElementById('login-card').classList.remove('hidden');
+        }
+    </script>
 </body>
 </html>
-
